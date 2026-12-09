@@ -1,0 +1,31 @@
+<div class="card">
+  <div class="card-header">Pridėti naują užrašą</div>
+  <div class="card-body">
+    <form (ngSubmit)="addNote()">
+      <div class="mb-3">
+        <label for="title" class="form-label">Antraštė</label>
+        <input
+          type="text"
+          id="title"
+          name="title"
+          class="form-control"
+          maxlength="100"
+          [(ngModel)]="title"
+        />
+      </div>
+      <div class="mb-3">
+        <label for="text" class="form-label">Tekstas</label>
+        <textarea
+          id="text"
+          name="text"
+          class="form-control"
+          rows="4"
+          [(ngModel)]="text"
+        ></textarea>
+      </div>
+      <button type="submit" class="btn btn-success" [disabled]="!title.trim() && !text.trim()">
+        Pridėti
+      </button>
+    </form>
+  </div>
+</div>
